@@ -1,4 +1,4 @@
-<div class="nb-container-narrow">
+<div class="nb-container-narrow" style="max-width: 1000px;">
     
     <!-- ========================================
          BACK BUTTON
@@ -73,7 +73,7 @@
     <!-- ========================================
          POST CONTENT
          ======================================== -->
-    <article class="nb-section-boxed" style="margin-bottom: 3rem;">
+    <article class="nb-section-boxed" style="margin-bottom: 3rem; padding: 2rem;">
         <div class="nb-prose">
             {!! $post->content !!}
         </div>

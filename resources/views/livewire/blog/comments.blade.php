@@ -22,24 +22,27 @@
     <!-- ========================================
          ADD NEW COMMENT FORM
          ======================================== -->
-    <div class="nb-card nb-card-yellow" style="margin-bottom: 3rem;">
-        <h4 class="nb-title-medium" style="margin-bottom: 1.5rem;">Leave a Comment</h4>
+    <!-- ========================================
+         ADD NEW COMMENT FORM
+         ======================================== -->
+    <div class="nb-card nb-card-yellow" style="margin-bottom: 2rem; padding: 1.5rem;">
+        <h4 class="nb-title-medium" style="margin-bottom: 1rem; font-size: 1.25rem;">Leave a Comment</h4>
         
-        <div style="margin-bottom: 1rem;">
+        <div style="margin-bottom: 0.75rem;">
             <textarea 
                 wire:model="newCommentContent" 
                 placeholder="What's on your mind? (Guests welcome!)"
                 class="nb-input"
-                style="min-height: 150px; resize: vertical;"
+                style="min-height: 100px; resize: vertical; padding: 0.75rem; font-size: 0.875rem;"
             ></textarea>
         </div>
         
         @error('newCommentContent') 
-            <p style="color: #D32F2F; font-weight: 700; font-size: 0.875rem; margin-bottom: 1rem;">{{ $message }}</p>
+            <p style="color: #D32F2F; font-weight: 700; font-size: 0.75rem; margin-bottom: 0.75rem;">{{ $message }}</p>
         @enderror
         
         <div style="text-align: right;">
-            <button wire:click="addComment" class="nb-button nb-button-black">
+            <button wire:click="addComment" class="nb-button nb-button-black" style="padding: 0.5rem 1.5rem; font-size: 0.875rem;">
                 Post Comment
             </button>
         </div>
