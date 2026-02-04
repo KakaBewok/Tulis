@@ -1,0 +1,392 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --color-brutal-yellow: #FFD600;
+    --color-brutal-black: #000000;
+    --color-brutal-white: #FFFFFF;
+    --color-brutal-bg: #E8E8E8;
+}
+
+/* ========================================
+   NEO-BRUTALISM DESIGN SYSTEM
+   ======================================== */
+
+/* Base Reset for Neo-Brutalism */
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #E8E8E8;
+    color: #000000;
+}
+
+/* Strong Borders Everywhere */
+*,
+*::before,
+*::after {
+    border-color: #000000;
+}
+
+/* ========================================
+   NAVBAR - BLACK BAR WITH YELLOW ACCENT
+   ======================================== */
+.nb-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #000000;
+    border-bottom: 6px solid #FFD600;
+    padding: 1rem 0;
+}
+
+.nb-navbar-brand {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nb-navbar-brand-dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-color: #FFD600;
+    border: 3px solid #FFFFFF;
+}
+
+.nb-navbar-link {
+    color: #FFFFFF;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border: 3px solid transparent;
+    transition: all 0.1s ease;
+    text-decoration: none;
+}
+
+.nb-navbar-link:hover {
+    background-color: #FFD600;
+    color: #000000;
+    border-color: #FFD600;
+}
+
+/* ========================================
+   CARDS - THE CORE BRUTALIST COMPONENT
+   ======================================== */
+.nb-card {
+    background-color: #FFFFFF;
+    border: 4px solid #000000;
+    box-shadow: 8px 8px 0px 0px #000000;
+    padding: 2rem;
+}
+
+.nb-card:hover {
+    box-shadow: 4px 4px 0px 0px #000000;
+    transform: translate(4px, 4px);
+    transition: all 0.15s ease;
+}
+
+.nb-card-yellow {
+    background-color: #FFD600;
+}
+
+.nb-card-black {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+/* ========================================
+   BUTTONS - CHUNKY AND BOLD
+   ======================================== */
+.nb-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background-color: #FFD600;
+    color: #000000;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px 0px #000000;
+    font-weight: 900;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    text-decoration: none;
+}
+
+.nb-button:hover {
+    box-shadow: 3px 3px 0px 0px #000000;
+    transform: translate(3px, 3px);
+}
+
+.nb-button:active {
+    box-shadow: 0px 0px 0px 0px #000000;
+    transform: translate(6px, 6px);
+}
+
+.nb-button-black {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+.nb-button-white {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+.nb-button-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    box-shadow: 4px 4px 0px 0px #000000;
+}
+
+/* ========================================
+   INPUTS - THICK BORDERED BOXES
+   ======================================== */
+.nb-input {
+    width: 100%;
+    padding: 1rem;
+    background-color: #FFFFFF;
+    border: 4px solid #000000;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #000000;
+}
+
+.nb-input:focus {
+    outline: none;
+    background-color: #FFF9C4;
+    box-shadow: inset 0 0 0 4px #FFD600;
+}
+
+.nb-input::placeholder {
+    color: #888888;
+    font-weight: 400;
+}
+
+/* ========================================
+   TYPOGRAPHY - BOLD AND LOUD
+   ======================================== */
+.nb-title-mega {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: #000000;
+}
+
+.nb-title-large {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: #000000;
+}
+
+.nb-title-medium {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #000000;
+}
+
+.nb-label {
+    display: block;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+    color: #000000;
+}
+
+/* ========================================
+   SECTIONS - BOXED CONTENT AREAS
+   ======================================== */
+.nb-section {
+    padding: 4rem 0;
+}
+
+.nb-section-boxed {
+    background-color: #FFFFFF;
+    border: 4px solid #000000;
+    padding: 3rem;
+    margin: 2rem 0;
+}
+
+.nb-divider {
+    height: 4px;
+    background-color: #000000;
+    border: none;
+    margin: 3rem 0;
+}
+
+/* ========================================
+   CONTENT PROSE - STYLED RICH TEXT
+   ======================================== */
+.nb-prose {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #000000;
+}
+
+.nb-prose p {
+    margin-bottom: 1.5rem;
+}
+
+.nb-prose h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 4px solid #000000;
+}
+
+.nb-prose h3 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    padding-left: 1rem;
+    border-left: 6px solid #FFD600;
+}
+
+.nb-prose blockquote {
+    background-color: #FFD600;
+    border: 4px solid #000000;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.nb-prose img {
+    width: 100%;
+    border: 4px solid #000000;
+    box-shadow: 8px 8px 0px 0px #000000;
+    margin: 2rem 0;
+}
+
+.nb-prose a {
+    color: #000000;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+    text-decoration-color: #FFD600;
+}
+
+.nb-prose a:hover {
+    background-color: #FFD600;
+}
+
+.nb-prose ul,
+.nb-prose ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.nb-prose li {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+/* ========================================
+   TAGS / BADGES
+   ======================================== */
+.nb-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: #000000;
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 2px solid #000000;
+}
+
+.nb-tag-yellow {
+    background-color: #FFD600;
+    color: #000000;
+}
+
+/* ========================================
+   FOOTER - BLACK WITH WHITE TEXT
+   ======================================== */
+.nb-footer {
+    background-color: #000000;
+    color: #FFFFFF;
+    border-top: 6px solid #FFD600;
+    padding: 4rem 0;
+}
+
+.nb-footer a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.nb-footer a:hover {
+    color: #FFD600;
+}
+
+/* ========================================
+   CONTAINER - MAX WIDTH
+   ======================================== */
+.nb-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.nb-container-narrow {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ========================================
+   FLUX / FORM OVERRIDES
+   ======================================== */
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    display: grid;
+    gap: 0.5rem;
+}
+
+[data-flux-label] {
+    margin-bottom: 0 !important;
+    line-height: 1.2 !important;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    outline: none;
+    ring: 2px;
+    ring-color: #FFD600;
+}
